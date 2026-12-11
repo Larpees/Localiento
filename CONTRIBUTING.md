@@ -36,6 +36,18 @@ local safeguards, not hosted branch protection. When the online repository is
 created, configure a ruleset that requires pull requests and signed commits.
 Push feature branches only after the maintainer authorizes publication.
 
+## Pull request bodies
+
+Follow the `/pr` format in the [pull request template](.github/pull_request_template.md).
+Start Summary with the smallest diff sketch, tree, or diagram that explains the
+change. Evidence compares the same behavior before and after using screenshots
+or executed checks. Merge Danger states whether the change is a one-way or
+two-way door and names its blast radius. Keep the body brief and omit preambles.
+
+Keep each feature on its own branch. While earlier work awaits local review,
+branches can build on that work. Identify the intended parent when opening a
+pull request so its diff contains the relevant feature only.
+
 ## Checks
 
 ```sh
