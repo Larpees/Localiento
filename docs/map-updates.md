@@ -37,6 +37,7 @@ The complete deployable output is `dist/`. Its relative asset URLs work at a
 domain root or beneath a path such as `/Localiento/`. Serve the directory over
 HTTP. Opening the unbundled site directly from disk can block its map request.
 
-The current project has no remote or deployment automation. The maintainer must
-finish local review before any upload. A future hosting setup should publish
-only `dist/`, after reviewed changes reach `main`.
+The source repository is [Larpees/Localiento](https://github.com/Larpees/Localiento).
+There is no website deployment automation. A future hosting setup should publish
+only `dist/`, after reviewed changes reach `main` and the maintainer authorizes
+deployment.

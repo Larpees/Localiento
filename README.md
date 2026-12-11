@@ -105,10 +105,11 @@ For map corrections or privacy questions, email
 
 ## Publication status
 
-The application and its initial feature stack are integrated into local `main`.
-The current version is for final local review. Online repository creation and
-hosting remain on hold until the maintainer authorizes them. A public release
-will need protected pull requests and static hosting configured for `dist/`.
+The reviewed source is published in
+[Larpees/Localiento](https://github.com/Larpees/Localiento). The repository requires
+pull requests and signed commits for `main`. Website hosting and deployment
+automation are not enabled. A future deployment should publish only `dist/`
+after the maintainer authorizes it.
 
 ## Attribution
 

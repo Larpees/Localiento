@@ -36,9 +36,10 @@ Run the checks, review the browser, then commit with a short Conventional Commit
 message. Verify the signature with `git verify-commit HEAD`.
 
 The local hooks reject commits on `main` and pushes targeting `main`. They are
-local safeguards, not hosted branch protection. When the online repository is
-created, configure a ruleset that requires pull requests and signed commits.
-Push feature branches only after the maintainer authorizes publication.
+local safeguards in addition to the hosted protection on `main`. The repository
+requires pull requests and signed commits, including for administrators. Force
+pushes and branch deletion are disabled for `main`. Push feature branches and
+open pull requests; do not push directly to `main`.
 
 The initial feature stack is integrated into local `main`. Start independent
 features from the updated `main`. When a change depends on an unmerged feature,
@@ -113,5 +114,5 @@ favicon sizes and narrow headers after an icon change.
 - Check the site on a physical phone as well as browser touch emulation.
 - Run `bun run check` and verify the signatures on the commits being integrated.
 - Review stacked changes against their intended parents and integrate them in order.
-- Configure the online repository, pull request rules, and static hosting.
+- Verify the repository's pull request and signature protections, and configure static hosting when authorized.
 - Publish only `dist/` after the maintainer authorizes publication.
