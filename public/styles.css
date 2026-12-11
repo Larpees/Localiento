@@ -117,6 +117,11 @@ h1, h2, h3, p { margin: 0; }
 .panel-footer p { color: var(--muted); margin-bottom: 5px; }
 .panel-footer a { text-decoration: none; font-weight: 600; }
 .panel-footer a:hover { text-decoration: underline; }
+.footer-primary { display: grid; gap: 2px; }
+.footer-links, .notice-links { display: flex; flex-wrap: wrap; gap: 16px; }
+.footer-links { margin-top: 10px; }
+.footer-links a { color: var(--muted); font-weight: 400; }
+.notice-links { margin-top: 18px; font-size: 13px; }
 dialog { border: 1px solid var(--line); border-radius: 12px; padding: 28px; width: min(520px, calc(100% - 32px)); max-height: calc(100dvh - 40px); color: var(--ink); background: var(--paper); }
 dialog::backdrop { background: #25272a66; }
 .dialog-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 16px; }
@@ -152,7 +157,9 @@ dialog .credits { font-size: 12px; color: var(--muted); border-top: 1px solid va
   .search-field input { font-size: 16px; padding-block: 9px; }
   .panel-content { padding-inline: 18px; }
   .destination-panel:not(.is-open) .panel-content { display: none; }
-  .panel-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 18px; font-size: 10px; }
+  .panel-footer { padding: 9px 18px; font-size: 10px; }
+  .footer-primary { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .footer-links { margin-top: 5px; gap: 14px; }
   .panel-footer p { margin: 0; }
   .destination-panel.is-open .panel-footer { display: none; }
   .filters { padding-bottom: 13px; }

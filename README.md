@@ -45,6 +45,13 @@ the visual review. No deployment workflow is configured.
 [Buklat](https://larpees.github.io/Buklat/) is a student-written guide for incoming
 IT and Data Science students, with a Sarmiento campus focus.
 
+## Site notices
+
+Visitors can read the [terms of use](public/terms.html) and
+[privacy notice](public/privacy.html) from the map footer or About this map.
+The notice distinguishes local search behavior from GitHub Pages hosting logs.
+The public privacy and corrections contact must be filled in before publication.
+
 ## Attribution
 
 The map compiler and parts of the renderer adapt Campus Map Builder by biiviid,

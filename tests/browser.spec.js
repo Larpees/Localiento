@@ -170,4 +170,58 @@ test('relative assets and map fetch work beneath a GitHub Pages project path', a
   await page.goto('/Localiento/');
   await expect(page.locator('#load-state')).toBeHidden();
   await expect(page.locator('.destination-row')).toHaveCount(25);
+  await page.getByRole('link', { name: 'Privacy', exact: true }).click();
+  await expect(page).toHaveURL(/\/Localiento\/privacy.html$/);
+  await expect(page.getByRole('heading', { name: 'Privacy notice', exact: true })).toBeVisible();
+  await page.getByRole('link', { name: 'Terms of use', exact: true }).click();
+  await expect(page).toHaveURL(/\/Localiento\/terms.html$/);
+});
+
+test('map links to the published Buklat guide and readable static site notices', async ({ page }) => {
+  await ready(page);
+  await expect(page.locator('.panel-footer').getByRole('link', { name: 'Read Buklat' }))
+    .toHaveAttribute('href', 'https://larpees.github.io/Buklat/');
+  await page.getByRole('link', { name: 'Terms', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Terms of use', exact: true })).toBeVisible();
+  await expect(page.locator('script')).toHaveCount(0);
+  await page.getByRole('link', { name: 'Privacy notice', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Privacy notice', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Hosting and technical information' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'GitHub Pages data collection' }))
+    .toHaveAttribute('href', 'https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection');
+  await page.screenshot({ path: '.cache/localiento-privacy.png', fullPage: true });
+  await page.setViewportSize({ width: 320, height: 640 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await expect(page.getByRole('link', { name: 'Back to map', exact: true })).toBeVisible();
+});
+
+test('notices remain accessible with the mobile destination panel expanded', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await ready(page);
+  await expect(page.getByRole('link', { name: 'Privacy', exact: true })).toBeVisible();
+  await page.screenshot({ path: '.cache/localiento-notices-mobile.png' });
+  await page.getByRole('searchbox').focus();
+  await expect(page.locator('.panel-footer')).toBeHidden();
+  await page.getByRole('button', { name: 'About this map' }).click();
+  await page.locator('.notice-links').getByRole('link', { name: 'Privacy notice', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Privacy notice', exact: true })).toBeVisible();
+  await page.getByRole('link', { name: 'Back to map', exact: true }).click();
+  await expect(page.locator('#load-state')).toBeHidden();
+});
+
+test('search and map activity stay local without app cookies or browser storage', async ({ page, context }) => {
+  const requests = [];
+  page.on('request', (request) => requests.push(request.url()));
+  await ready(page);
+  await page.evaluate(() => document.fonts.ready);
+  const loaded = requests.length;
+  await page.getByRole('searchbox').fill('E-201');
+  await page.getByRole('searchbox').press('Enter');
+  await expect(page.locator('#place-name')).toHaveText('E-201');
+  await page.locator('#rotate').click();
+  expect(requests.length).toBe(loaded);
+  expect(requests.every((url) => url.startsWith('http://127.0.0.1:4174/'))).toBe(true);
+  expect(await context.cookies()).toEqual([]);
+  expect(await page.evaluate(() => ({ local: Object.keys(localStorage), session: Object.keys(sessionStorage) })))
+    .toEqual({ local: [], session: [] });
 });
