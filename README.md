@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="public/icon.svg" width="96" height="96" alt="Localiento's burgundy compass gear over a folded campus map">
+</p>
+
 # Localiento
 
 An independent, student-built map of Bulacan State University's Sarmiento campus.
@@ -23,6 +27,18 @@ The site uses HTML, CSS, JavaScript, and self-hosted fonts. It has no runtime
 package dependencies, accounts, or database. Bun compiles the map and copies the
 public site to `dist/`. The local server serves that directory only.
 
+## Explore campus
+
+- Search building names, room numbers, bathrooms, and other listed destinations.
+- Select a building and floor to browse its published directory.
+- Rotate between four views without losing the selected destination.
+- Drag to pan, scroll or pinch to zoom, and reset the view when needed.
+- Use the keyboard or a collapsible destination panel on a phone.
+
+The burgundy compass gear and folded-map [icon](public/icon.svg) appears in the
+header and browser tab. It uses the same rounded shape as the related Buklat
+guide, with Localiento's own colors and symbol.
+
 ## Map source
 
 [The editable Sarmiento scene](data/sarmiento.scene.json) is the source of truth.
@@ -34,11 +50,45 @@ Map updates come from [Campus Map Builder](https://github.com/Larpees/campus-map
 See [the map update workflow](docs/map-updates.md). The public site has no map or
 directory editing controls and does not read the builder's saved browser data.
 
+The update flow is:
+
+```text
+Builder export or reviewed source edit
+  data/sarmiento.scene.json
+  bun run build
+  public/map.json and dist/
+  local review
+  signed feature-branch commit
+```
+
+Keep existing building and destination IDs when renaming places. Carry reviewed
+source edits into the next builder export so an update preserves them. Search
+runs against the downloaded directory in the browser; map updates appear after
+a rebuild and page reload.
+
+## Project structure
+
+| Location | Purpose |
+| --- | --- |
+| [data/](data/) | Editable campus scene |
+| [public/](public/) | Map interface, icon, fonts, notices, and generated map data |
+| [scripts/](scripts/) | Compilation, build, local server, and Git setup |
+| [tests/](tests/) | Data checks and browser tests |
+| [vendor/](vendor/) | Pinned Campus Map Builder parser and compiler |
+| [reference/](reference/) | Original supplied map HTML, excluded from the site |
+
 ## Checks and contributions
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, signed commits, feature
 branches, and browser checks. Work remains local until the maintainer finishes
 the visual review. No deployment workflow is configured.
+
+```sh
+bun run check
+```
+
+This runs data tests, rebuilds the site, and runs Chromium browser tests. See the
+contributing guide for the one-time browser installation and signing setup.
 
 ## Related project
 
@@ -51,6 +101,13 @@ Visitors can read the [terms of use](public/terms.html) and
 [privacy notice](public/privacy.html) from the map footer or About this map.
 The notice distinguishes local search behavior from GitHub Pages hosting logs.
 The public privacy and corrections contact must be filled in before publication.
+
+## Publication status
+
+The current version is for local review. A public release still needs a real
+privacy and corrections contact, a review of campus names and locations, and
+an online repository with protected pull requests and static hosting configured.
+Review and integrate the stacked feature branches before publishing `dist/`.
 
 ## Attribution
 

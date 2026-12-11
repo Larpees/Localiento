@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="public/icon.svg" width="64" height="64" alt="Localiento compass gear and campus map">
+</p>
+
 # Contributing to Localiento
 
 Keep changes small enough to review. Describe which campus-map task they help
@@ -36,6 +40,16 @@ local safeguards, not hosted branch protection. When the online repository is
 created, configure a ruleset that requires pull requests and signed commits.
 Push feature branches only after the maintainer authorizes publication.
 
+During the initial local review, branches form a stack. Create a new branch from
+the parent containing the work it depends on. Review and integrate parents
+before their children. The initial `main` contains the original map HTML only;
+it does not yet contain the Localiento application.
+
+After the initial stack is integrated, start independent features from the
+updated `main`. Avoid mixing unrelated features or updating every branch to the
+latest tip just to make their commit IDs match. Different branch tips are
+expected when each branch represents one change.
+
 ## Pull request bodies
 
 Follow the `/pr` format in the [pull request template](.github/pull_request_template.md).
@@ -47,6 +61,17 @@ two-way door and names its blast radius. Keep the body brief and omit preambles.
 Keep each feature on its own branch. While earlier work awaits local review,
 branches can build on that work. Identify the intended parent when opening a
 pull request so its diff contains the relevant feature only.
+
+## Editing campus data
+
+Use [the map update workflow](docs/map-updates.md) for builder exports and map
+corrections. Small room-label changes can be made in
+[the canonical scene](data/sarmiento.scene.json). Keep stable IDs, assign rooms
+to existing floor levels, rebuild, and inspect the result. Commit the source and
+generated map together. Do not edit [compiled map data](public/map.json) directly.
+
+Share the latest canonical scene with the map maintainer before their next
+export so it includes any reviewed label changes made here.
 
 ## Checks
 
@@ -76,3 +101,18 @@ requests. Keep controls accessible by keyboard and do not invent campus details.
 
 Use plain language. Avoid em dashes and decorative emojis in documentation.
 Describe Localiento through what visitors can do with the campus map.
+
+The [SVG icon](public/icon.svg) is shared by the map, terms, and privacy pages.
+Edit that asset once to update the header icons, favicons, and documentation.
+Keep its burgundy accent aligned with the site palette. Check both small
+favicon sizes and narrow headers after an icon change.
+
+## Before publication
+
+- Fill in the public privacy and corrections contact in the privacy notice.
+- Review campus names, floor assignments, and locations with the map maintainer.
+- Check the site on a physical phone as well as browser touch emulation.
+- Run `bun run check` and verify the signatures on the commits being integrated.
+- Review stacked changes against their intended parents and integrate them in order.
+- Configure the online repository, pull request rules, and static hosting.
+- Publish only `dist/` after the maintainer authorizes publication.
