@@ -1,0 +1,66 @@
+# Contributing to Localiento
+
+Keep changes small enough to review. Describe which campus-map task they help
+someone complete. Preserve the published map's names and IDs unless the change
+is an intentional, reviewed correction.
+
+## Local setup
+
+```sh
+bun install --frozen-lockfile
+bun run setup
+bun run dev
+```
+
+Open http://127.0.0.1:4173/. The preview binds to your computer only. It serves
+`dist/`, which excludes the builder, original HTML, and editable scene.
+
+`bun run setup` installs local hooks in Git's metadata directory, so they remain
+active when switching branches. It enables signed commits. Configure your own
+Git identity and signing key before committing. Existing identity and key
+settings are preserved.
+
+## Branches and commits
+
+Start each feature or fix on its own branch:
+
+```sh
+git switch -c feat/your-feature
+```
+
+Run the checks, review the browser, then commit with a short Conventional Commits
+message. Verify the signature with `git verify-commit HEAD`.
+
+The local hooks reject commits on `main` and pushes targeting `main`. They are
+local safeguards, not hosted branch protection. When the online repository is
+created, configure a ruleset that requires pull requests and signed commits.
+Push feature branches only after the maintainer authorizes publication.
+
+## Checks
+
+```sh
+bun run test
+bun run test:browser
+```
+
+`bun run check` runs both. Browser tests use Playwright and Chromium. Install
+Node.js for the Playwright CLI and run `bun x playwright install chromium` once
+if its browser is missing. Tests start a separate local server on port 4174.
+
+Unit tests verify source preservation, camera floor geometry, directory search,
+and rejection of invalid compiled data. Browser tests cover destination and
+floor selection, rotation, keyboard controls, mobile layouts, touch gestures,
+loading recovery, and assets beneath a project URL path.
+
+Review both desktop and phone widths, including long names and the selected
+destination panel. Touch emulation does not replace checking a physical phone.
+After an edit, run `bun run build` and refresh the preview.
+
+## Design and copy
+
+Keep the map prominent. Preserve the burgundy and neutral palette, readable
+labels, and clear focus states. Use the existing fonts and avoid external font
+requests. Keep controls accessible by keyboard and do not invent campus details.
+
+Use plain language. Avoid em dashes and decorative emojis in documentation.
+Describe Localiento through what visitors can do with the campus map.

@@ -1,0 +1,3 @@
+* text=auto eol=lf
+vendor/** -whitespace
+public/fonts/*-OFL.txt -whitespace

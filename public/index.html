@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f8f8">
+  <meta name="description" content="Explore the Sarmiento campus with Localiento, an independent student-built map of buildings, rooms, and campus places.">
+  <title>Localiento | Sarmiento campus map</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#query">Skip to destination search</a>
+  <header class="app-header">
+    <a class="wordmark" href="./" aria-label="Localiento home">Localiento<span class="wordmark-period" aria-hidden="true">.</span></a>
+    <span class="header-description">Sarmiento campus map</span>
+    <button id="about-open" class="text-button" type="button">About this map</button>
+  </header>
+  <div class="workspace">
+    <main class="map-stage" aria-label="Interactive campus map">
+      <div class="map-heading"><p class="eyebrow">Bulacan State University</p><h1>Sarmiento campus</h1></div>
+      <svg id="map" tabindex="0" role="group" aria-label="Sarmiento campus map. Use the destination list to select a place." aria-describedby="map-help">
+        <g id="drawing"></g><g id="overlays"></g>
+      </svg>
+      <div id="load-state" class="load-state" role="status">
+        <p id="load-message">Loading the campus map...</p>
+        <button id="retry" type="button" hidden>Try again</button>
+      </div>
+      <div class="map-toolbar" role="group" aria-label="Map controls">
+        <div class="zoom-controls">
+          <button id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in">+</button>
+          <span id="zoom-level" aria-hidden="true">100%</span>
+          <button id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out">−</button>
+        </div>
+        <button id="reset" type="button" title="Reset zoom, pan, and rotation">Reset view</button>
+        <button id="rotate" type="button" aria-label="Rotate view"><span aria-hidden="true">↻</span> <span id="view-name">South view</span></button>
+      </div>
+      <div class="map-footnote"><span id="selection-key" hidden><i aria-hidden="true"></i> <span id="selection-caption">Selected building</span></span><span>Schematic map · Not to scale</span></div>
+      <p id="map-help" class="sr-only">Drag to pan and scroll or pinch to zoom. With the map focused, use arrow keys to pan, plus or minus to zoom, R to rotate, and Home to reset. Select destinations with the search and list.</p>
+    </main>
+    <aside id="destination-panel" class="destination-panel" aria-label="Campus destinations">
+      <div class="panel-top">
+        <div class="panel-heading"><h2>Find a place</h2><button id="panel-toggle" class="text-button" type="button" aria-expanded="false" aria-controls="panel-content">Show places <span aria-hidden="true">↑</span></button></div>
+        <label class="sr-only" for="query">Search buildings, rooms, and places</label>
+        <div class="search-field"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5"></path></svg><input id="query" type="search" placeholder="Library, clinic, room number..." autocomplete="off" aria-controls="results"><button id="clear-query" type="button" aria-label="Clear search" hidden>×</button></div>
+      </div>
+      <div id="panel-content" class="panel-content">
+        <section id="directory" aria-label="Destination directory">
+          <div class="filters" role="group" aria-label="Filter destinations">
+            <button type="button" data-category="all" aria-pressed="true">All places</button>
+            <button type="button" data-category="buildings" aria-pressed="false">Buildings</button>
+            <button type="button" data-category="bathrooms" aria-pressed="false">Bathrooms</button>
+          </div>
+          <div class="list-heading"><h3 id="list-title">Around campus</h3><span id="result-count" role="status" aria-live="polite"></span></div>
+          <div id="results" class="destination-list"><p class="empty-note">The directory will appear when the map loads.</p></div>
+        </section>
+        <section id="place" aria-label="Selected destination" hidden>
+          <button id="back" class="back-button" type="button"><span aria-hidden="true">←</span> All destinations</button>
+          <p id="place-type" class="eyebrow"></p>
+          <h3 id="place-name" tabindex="-1"></h3>
+          <p id="place-detail"></p>
+          <div id="floor-list" class="floor-list" role="group" aria-label="Select a floor"></div>
+          <div id="rooms"></div>
+          <p id="location-note" class="location-note"></p>
+        </section>
+      </div>
+      <footer class="panel-footer"><p>An independent student project.</p><a href="https://github.com/Larpees/Buklat" target="_blank" rel="noopener noreferrer">Read Buklat <span aria-hidden="true">↗</span></a></footer>
+    </aside>
+  </div>
+  <dialog id="about" aria-labelledby="about-title">
+    <div class="dialog-heading"><h2 id="about-title">About Localiento</h2><button id="about-close" type="button" aria-label="Close about this map">×</button></div>
+    <p>A campus map made by students to help you get familiar with Sarmiento. Search for a room or place, choose a floor, and see where its building sits.</p>
+    <p>This is an independent student project, unaffiliated with the university. The map is schematic. Room selections highlight their floor, rather than an exact position inside it.</p>
+    <p>Places and names reflect the supplied campus map. Confirm important location details on campus.</p>
+    <h3>Using the map</h3>
+    <p>Drag to move. Scroll or pinch to zoom. Use the rotate button to see another side. Keyboard users can explore every listed destination and use arrow keys, +, −, R, and Home while the map is focused.</p>
+    <p class="credits">Built with <a href="https://github.com/Larpees/campus-map-builder" target="_blank" rel="noopener noreferrer">Campus Map Builder</a> by biiviid. <a href="./toolkit-license.txt">Toolkit license</a>.</p>
+  </dialog>
+  <noscript><p class="noscript">Localiento needs JavaScript to draw the map and search destinations.</p></noscript>
+</body>
+</html>
