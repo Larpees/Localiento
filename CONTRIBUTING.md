@@ -114,5 +114,5 @@ favicon sizes and narrow headers after an icon change.
 - Check the site on a physical phone as well as browser touch emulation.
 - Run `bun run check` and verify the signatures on the commits being integrated.
 - Review stacked changes against their intended parents and integrate them in order.
-- Verify the repository's pull request and signature protections, and configure static hosting when authorized.
-- Publish only `dist/` after the maintainer authorizes publication.
+- Verify the repository's pull request and signature protections and select GitHub Actions as the Pages source.
+- Review the deployment impact before merging to `main`; the Pages workflow publishes only `dist/` automatically.

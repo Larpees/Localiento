@@ -38,6 +38,14 @@ domain root or beneath a path such as `/Localiento/`. Serve the directory over
 HTTP. Opening the unbundled site directly from disk can block its map request.
 
 The source repository is [Larpees/Localiento](https://github.com/Larpees/Localiento).
-There is no website deployment automation. A future hosting setup should publish
-only `dist/`, after reviewed changes reach `main` and the maintainer authorizes
-deployment.
+The [Pages workflow](../.github/workflows/pages.yml) runs checks on pull requests.
+After reviewed changes reach `main`, it rebuilds and deploys only `dist/` to
+GitHub Pages. Pull requests do not deploy a site.
+
+In the repository's Settings, Pages, choose GitHub Actions as the source. Do not
+use the generic Jekyll workflow or upload the repository root. The custom build
+needs Bun to compile the campus scene and assemble the public files.
+
+The workflow also supports Run workflow from the Actions tab once it is on
+`main`. This can retry a deployment without creating a new commit. A queued job
+has not started running; inspect its job status before assuming a build failure.

@@ -80,8 +80,8 @@ a rebuild and page reload.
 ## Checks and contributions
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, signed commits, feature
-branches, and browser checks. Work remains local until the maintainer finishes
-the visual review. No deployment workflow is configured.
+branches, and browser checks. GitHub Actions runs these checks for pull requests
+and changes to `main`.
 
 ```sh
 bun run check
@@ -107,9 +107,11 @@ For map corrections or privacy questions, email
 
 The reviewed source is published in
 [Larpees/Localiento](https://github.com/Larpees/Localiento). The repository requires
-pull requests and signed commits for `main`. Website hosting and deployment
-automation are not enabled. A future deployment should publish only `dist/`
-after the maintainer authorizes it.
+pull requests and signed commits for `main`. The
+[Pages workflow](.github/workflows/pages.yml) checks pull requests and deploys
+only `dist/` after changes reach `main`. In Settings, Pages, set the publishing
+source to GitHub Actions. The site URL is
+[larpees.github.io/Localiento](https://larpees.github.io/Localiento/).
 
 ## Attribution
 
