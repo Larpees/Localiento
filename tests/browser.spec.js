@@ -188,6 +188,8 @@ test('map links to the published Buklat guide and readable static site notices',
   await page.getByRole('link', { name: 'Privacy notice', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Privacy notice', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Hosting and technical information' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'jeraldabihaypascual@gmail.com', exact: true }))
+    .toHaveAttribute('href', 'mailto:jeraldabihaypascual@gmail.com');
   await expect(page.getByRole('link', { name: 'GitHub Pages data collection' }))
     .toHaveAttribute('href', 'https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection');
   await page.screenshot({ path: '.cache/localiento-privacy.png', fullPage: true });

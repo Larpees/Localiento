@@ -13,7 +13,6 @@ body.notice-page { display: block; height: auto; min-height: 100vh; min-height: 
 .notice-content ul { padding-left: 22px; margin-top: 12px; }
 .notice-content li + li { margin-top: 8px; }
 .notice-content a { overflow-wrap: anywhere; }
-.notice-content .preview-note { border-left: 3px solid var(--primary); padding-left: 16px; color: var(--muted); }
 .notice-footer { display: flex; flex-wrap: wrap; gap: 24px; border-top: 1px solid var(--line); padding-top: 24px; margin-top: 42px; font-size: 13px; }
 @media (max-width: 760px) {
   .notice-page .app-header { min-height: 62px; }

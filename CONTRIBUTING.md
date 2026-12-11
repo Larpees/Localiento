@@ -40,15 +40,14 @@ local safeguards, not hosted branch protection. When the online repository is
 created, configure a ruleset that requires pull requests and signed commits.
 Push feature branches only after the maintainer authorizes publication.
 
-During the initial local review, branches form a stack. Create a new branch from
-the parent containing the work it depends on. Review and integrate parents
-before their children. The initial `main` contains the original map HTML only;
-it does not yet contain the Localiento application.
+The initial feature stack is integrated into local `main`. Start independent
+features from the updated `main`. When a change depends on an unmerged feature,
+branch from that parent and identify the dependency in the pull request. Review
+and integrate parents before their children.
 
-After the initial stack is integrated, start independent features from the
-updated `main`. Avoid mixing unrelated features or updating every branch to the
-latest tip just to make their commit IDs match. Different branch tips are
-expected when each branch represents one change.
+Avoid mixing unrelated features or updating every branch to the latest tip just
+to make their commit IDs match. Different branch tips are expected when each
+branch represents one change.
 
 ## Pull request bodies
 
@@ -109,7 +108,7 @@ favicon sizes and narrow headers after an icon change.
 
 ## Before publication
 
-- Fill in the public privacy and corrections contact in the privacy notice.
+- Confirm that the public privacy and corrections contact is current and monitored.
 - Review campus names, floor assignments, and locations with the map maintainer.
 - Check the site on a physical phone as well as browser touch emulation.
 - Run `bun run check` and verify the signatures on the commits being integrated.

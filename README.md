@@ -100,14 +100,15 @@ IT and Data Science students, with a Sarmiento campus focus.
 Visitors can read the [terms of use](public/terms.html) and
 [privacy notice](public/privacy.html) from the map footer or About this map.
 The notice distinguishes local search behavior from GitHub Pages hosting logs.
-The public privacy and corrections contact must be filled in before publication.
+For map corrections or privacy questions, email
+[jeraldabihaypascual@gmail.com](mailto:jeraldabihaypascual@gmail.com).
 
 ## Publication status
 
-The current version is for local review. A public release still needs a real
-privacy and corrections contact, a review of campus names and locations, and
-an online repository with protected pull requests and static hosting configured.
-Review and integrate the stacked feature branches before publishing `dist/`.
+The application and its initial feature stack are integrated into local `main`.
+The current version is for final local review. Online repository creation and
+hosting remain on hold until the maintainer authorizes them. A public release
+will need protected pull requests and static hosting configured for `dist/`.
 
 ## Attribution
 
