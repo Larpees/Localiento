@@ -42,7 +42,7 @@ the visual review. No deployment workflow is configured.
 
 ## Related project
 
-[Buklat](https://github.com/Larpees/Buklat) is a student-written guide for incoming
+[Buklat](https://larpees.github.io/Buklat/) is a student-written guide for incoming
 IT and Data Science students, with a Sarmiento campus focus.
 
 ## Attribution
