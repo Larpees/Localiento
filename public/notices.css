@@ -1,0 +1,23 @@
+body.notice-page { display: block; height: auto; min-height: 100vh; min-height: 100dvh; overflow: auto; background: var(--paper); }
+.notice-page .app-header { min-height: 73px; }
+.notice-page .back-to-map { margin-left: auto; color: var(--muted); font-size: 13px; text-decoration: none; }
+.notice-page .back-to-map:hover { color: var(--primary); text-decoration: underline; }
+.notice-content { width: min(100%, 740px); margin-inline: auto; padding: 48px 24px 64px; }
+.notice-content h1 { font: 750 36px/1.2 "Mulish", system-ui, sans-serif; letter-spacing: -.045em; margin-top: 8px; }
+.notice-content .updated { margin-top: 12px; color: var(--muted); font-size: 12px; }
+.notice-content .introduction { margin-top: 27px; font-size: 17px; line-height: 1.7; }
+.notice-content section { margin-top: 32px; scroll-margin-top: 24px; }
+.notice-content h2 { font-size: 19px; line-height: 1.4; letter-spacing: -.02em; font-weight: 650; }
+.notice-content p, .notice-content li { font-size: 15px; line-height: 1.8; }
+.notice-content section p { margin-top: 12px; }
+.notice-content ul { padding-left: 22px; margin-top: 12px; }
+.notice-content li + li { margin-top: 8px; }
+.notice-content a { overflow-wrap: anywhere; }
+.notice-footer { display: flex; flex-wrap: wrap; gap: 24px; border-top: 1px solid var(--line); padding-top: 24px; margin-top: 42px; font-size: 13px; }
+@media (max-width: 760px) {
+  .notice-page .app-header { min-height: 62px; }
+  .notice-content { padding: 32px 20px 40px; }
+  .notice-content h1 { font-size: 30px; }
+  .notice-content .introduction { font-size: 16px; }
+  .notice-content section { margin-top: 28px; }
+}

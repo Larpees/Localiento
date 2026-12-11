@@ -1,0 +1,1324 @@
+{
+  "version": 2,
+  "projection": {
+    "ox": 164,
+    "oy": 325,
+    "s": 0.92,
+    "xx": 0.88,
+    "xy": -0.62,
+    "yx": 0.27,
+    "yy": 0.43,
+    "zs": 1
+  },
+  "buildings": [
+    {
+      "id": "B",
+      "name": "Activity Center",
+      "type": "court",
+      "rotation": 0,
+      "x": 112,
+      "y": -180,
+      "width": 120,
+      "depth": 80,
+      "floorHeight": 15,
+      "towerSide": "right",
+      "towerWidth": 18,
+      "wingWidth": 14,
+      "archCount": null,
+      "floors": [
+        {
+          "level": 1,
+          "windows": 0
+        }
+      ],
+      "destinations": []
+    },
+    {
+      "id": "A",
+      "name": "Gen Ed Building",
+      "type": "campus",
+      "rotation": 270,
+      "x": -192,
+      "y": -84,
+      "width": 90,
+      "depth": 34,
+      "floorHeight": 15,
+      "towerSide": "left",
+      "towerWidth": 18,
+      "wingWidth": 14,
+      "archCount": null,
+      "floors": [
+        {
+          "level": 1,
+          "windows": 1
+        },
+        {
+          "level": 2,
+          "windows": 1
+        }
+      ],
+      "destinations": [
+        {
+          "id": "f1-business-administration-department-faculty",
+          "kind": "room",
+          "name": "Business Administration Department Faculty",
+          "level": 1
+        },
+        {
+          "id": "f1-hospitality-and-tourism-management-faculty-room",
+          "kind": "room",
+          "name": "Hospitality and Tourism Management Faculty Room",
+          "level": 1
+        },
+        {
+          "id": "f2-teacher-education-department",
+          "kind": "room",
+          "name": "Teacher Education Department",
+          "level": 2
+        },
+        {
+          "id": "f2-general-education-department",
+          "kind": "room",
+          "name": "General Education Department",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "name": "A",
+      "type": "gabled",
+      "rotation": 270,
+      "x": -208,
+      "y": -198,
+      "width": 120,
+      "depth": 34,
+      "floorHeight": 15,
+      "towerSide": "right",
+      "towerWidth": 18,
+      "wingWidth": 14,
+      "archCount": null,
+      "facadeEdges": "full",
+      "basementCount": 1,
+      "floors": [
+        {
+          "level": 1,
+          "windows": 5
+        },
+        {
+          "level": 2,
+          "windows": 4
+        },
+        {
+          "level": 3,
+          "windows": 4
+        }
+      ],
+      "destinations": [
+        {
+          "id": "f1-hospitality-and-tourism-management-faculty-room",
+          "kind": "room",
+          "name": "Hospitality and Tourism Management Faculty Room",
+          "level": 1
+        },
+        {
+          "id": "f1-industrial-technology-faculty-room",
+          "kind": "room",
+          "name": "Industrial Technology Faculty Room",
+          "level": 1
+        },
+        {
+          "id": "f1-cafeteria",
+          "kind": "room",
+          "name": "Cafeteria",
+          "level": 1
+        },
+        {
+          "id": "b1-tourism",
+          "kind": "room",
+          "name": "Tourism",
+          "level": -1
+        },
+        {
+          "id": "b1-nstp-and-rotc-building",
+          "kind": "room",
+          "name": "NSTP and ROTC Building",
+          "level": -1
+        },
+        {
+          "id": "b1-a-112",
+          "kind": "room",
+          "name": "A-112",
+          "level": -1
+        },
+        {
+          "id": "f2-a-214",
+          "kind": "room",
+          "name": "A-214",
+          "level": 2
+        },
+        {
+          "id": "f2-gender-development-office",
+          "kind": "room",
+          "name": "Gender & Development Office",
+          "level": 2
+        },
+        {
+          "id": "f2-sealaboratory-a-213",
+          "kind": "room",
+          "name": "A-213 - SEALaboratory",
+          "level": 2
+        },
+        {
+          "id": "f2-campus-research-development-unit",
+          "kind": "room",
+          "name": "Campus Research Development Unit",
+          "level": 2
+        },
+        {
+          "id": "f2-student-welfare-services",
+          "kind": "room",
+          "name": "Student Welfare Services",
+          "level": 2
+        },
+        {
+          "id": "f2-student-internship-program-internationalization",
+          "kind": "room",
+          "name": "Student Internship Program Internationalization",
+          "level": 2
+        },
+        {
+          "id": "f2-a-215",
+          "kind": "room",
+          "name": "A-215",
+          "level": 2
+        },
+        {
+          "id": "f2-a-216",
+          "kind": "room",
+          "name": "A-216",
+          "level": 2
+        },
+        {
+          "id": "f2-a-217",
+          "kind": "room",
+          "name": "A-217",
+          "level": 2
+        },
+        {
+          "id": "f2-community-extension-services-unit",
+          "kind": "room",
+          "name": "Community Extension Services Unit",
+          "level": 2
+        },
+        {
+          "id": "f2-alumni-office",
+          "kind": "room",
+          "name": "Alumni Office",
+          "level": 2
+        },
+        {
+          "id": "f3-iot-hub-a-314",
+          "kind": "room",
+          "name": "A-314 - IoT Hub",
+          "level": 3
+        },
+        {
+          "id": "f3-laboratory-3",
+          "kind": "room",
+          "name": "Laboratory 3",
+          "level": 3
+        },
+        {
+          "id": "f3-laboratory-4",
+          "kind": "room",
+          "name": "Laboratory 4",
+          "level": 3
+        },
+        {
+          "id": "f3-student-government-office",
+          "kind": "room",
+          "name": "Student Government Office",
+          "level": 3
+        },
+        {
+          "id": "f3-student-publication",
+          "kind": "room",
+          "name": "Student Publication",
+          "level": 3
+        },
+        {
+          "id": "f3-a-312",
+          "kind": "room",
+          "name": "A-312",
+          "level": 3
+        },
+        {
+          "id": "f3-a-313",
+          "kind": "room",
+          "name": "A-313",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "name": "B",
+      "type": "gabled",
+      "rotation": 0,
+      "x": -98,
+      "y": -280,
+      "width": 200,
+      "depth": 34,
+      "floorHeight": 15,
+      "towerSide": "right",
+      "towerWidth": 18,
+      "wingWidth": 14,
+      "archCount": null,
+      "floors": [
+        {
+          "level": 1,
+          "windows": 5
+        },
+        {
+          "level": 2,
+          "windows": 5
+        },
+        {
+          "level": 3,
+          "windows": 5
+        }
+      ],
+      "destinations": [
+        {
+          "id": "f1-female-bathroom",
+          "kind": "bathroom",
+          "name": "Female Bathroom",
+          "level": 1,
+          "bathroomType": "female"
+        },
+        {
+          "id": "f1-b101-hm-lab",
+          "kind": "room",
+          "name": "B-101 - HM Lab",
+          "level": 1
+        },
+        {
+          "id": "f1-business-administration-department",
+          "kind": "room",
+          "name": "Business Administration Department",
+          "level": 1
+        },
+        {
+          "id": "f1-faculty-room",
+          "kind": "room",
+          "name": "Faculty Room",
+          "level": 1
+        },
+        {
+          "id": "f1-office-of-the-registrar-admission-office",
+          "kind": "room",
+          "name": "Office of the Registrar / Admission Office",
+          "level": 1
+        },
+        {
+          "id": "f1-guidance-office",
+          "kind": "room",
+          "name": "Guidance Office",
+          "level": 1
+        },
+        {
+          "id": "f1-internal-quality-assurance-unit-office",
+          "kind": "room",
+          "name": "Internal Quality Assurance Unit Office",
+          "level": 1
+        },
+        {
+          "id": "f1-office-of-the-dean",
+          "kind": "room",
+          "name": "Office of the Dean",
+          "level": 1
+        },
+        {
+          "id": "f1-cashier-s-office",
+          "kind": "room",
+          "name": "Cashier's Office",
+          "level": 1
+        },
+        {
+          "id": "f1-iso-office",
+          "kind": "room",
+          "name": "ISO Office",
+          "level": 1
+        },
+        {
+          "id": "f1-local-internal-quality-assurance-office",
+          "kind": "room",
+          "name": "Local Internal Quality Assurance Office",
+          "level": 1
+        },
+        {
+          "id": "f1-general-services-office-maintenance",
+          "kind": "room",
+          "name": "General Services Office (Maintenance)",
+          "level": 1
+        },
+        {
+          "id": "f1-office-of-the-college-secretary",
+          "kind": "room",
+          "name": "Office of the College Secretary",
+          "level": 1
+        },
+        {
+          "id": "f1-accounting-office",
+          "kind": "room",
+          "name": "Accounting Office",
+          "level": 1
+        },
+        {
+          "id": "f1-local-faculty-management-maintenance-office",
+          "kind": "room",
+          "name": "Local Faculty Management & Maintenance Office",
+          "level": 1
+        },
+        {
+          "id": "f2-ft-food-laboratory-b201",
+          "kind": "room",
+          "name": "B-201 - FT Food Laboratory",
+          "level": 2
+        },
+        {
+          "id": "f2-industrial-information-technology-department",
+          "kind": "room",
+          "name": "Industrial & Information Technology Department",
+          "level": 2
+        },
+        {
+          "id": "f2-comlab-b203",
+          "kind": "room",
+          "name": "B-203 - ComLab",
+          "level": 2
+        },
+        {
+          "id": "f2-comlab-b204",
+          "kind": "room",
+          "name": "B-204 - ComLab",
+          "level": 2
+        },
+        {
+          "id": "f2-comlab-b205",
+          "kind": "room",
+          "name": "B-205 - ComLab",
+          "level": 2
+        },
+        {
+          "id": "f2-comlab-b206",
+          "kind": "room",
+          "name": "B-206 - ComLab",
+          "level": 2
+        },
+        {
+          "id": "f2-comfort-room",
+          "kind": "bathroom",
+          "name": "Comfort Room",
+          "level": 2,
+          "bathroomType": "both"
+        },
+        {
+          "id": "f3-comfort-room-left",
+          "kind": "bathroom",
+          "name": "Comfort Room (Left)",
+          "level": 3,
+          "bathroomType": "both"
+        },
+        {
+          "id": "f3-library",
+          "kind": "room",
+          "name": "Library",
+          "level": 3
+        },
+        {
+          "id": "f3-b303",
+          "kind": "room",
+          "name": "B-303",
+          "level": 3
+        },
+        {
+          "id": "f3-b304",
+          "kind": "room",
+          "name": "B-304",
+          "level": 3
+        },
+        {
+          "id": "f3-b305-mis-office",
+          "kind": "room",
+          "name": "B-305 - MIS Office",
+          "level": 3
+        },
+        {
+          "id": "f3-b306-electronics-laboratory",
+          "kind": "room",
+          "name": "B-306 - Electronics Laboratory",
+          "level": 3
+        },
+        {
+          "id": "f3-comfort-room-right",
+          "kind": "bathroom",
+          "name": "Comfort Room (Right)",
+          "level": 3,
+          "bathroomType": "both"
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "name": "C",
+      "type": "gabled",
+      "rotation": 0,
+      "x": 122,
+      "y": -280,
+      "width": 200,
+      "depth": 34,
+      "floorHeight": 15,
+      "towerSide": "right",
+      "towerWidth": 18,
+      "wingWidth": 14,
+      "archCount": null,
+      "floors": [
+        {
+          "level": 1,
+          "windows": 5
+        },
+        {
+          "level": 2,
+          "windows": 5
+        },
+        {
+          "level": 3,
+          "windows": 5
+        }
+      ],
+      "destinations": [
+        {
+          "id": "room-101",
+          "kind": "room",
+          "name": "C-107",
+          "level": 1
+        },
+        {
+          "id": "room-102",
+          "kind": "room",
+          "name": "C-108",
+          "level": 1
+        },
+        {
+          "id": "room-103",
+          "kind": "room",
+          "name": "C-109",
+          "level": 1
+        },
+        {
+          "id": "room-104",
+          "kind": "room",
+          "name": "C-110",
+          "level": 1
+        },
+        {
+          "id": "room-105",
+          "kind": "room",
+          "name": "C-111",
+          "level": 1
+        },
+        {
+          "id": "room-201",
+          "kind": "bathroom",
+          "name": "Staff Comfort Room",
+          "level": 1,
+          "bathroomType": "both",
+          "bathroomAccess": "staff"
+        },
+        {
+          "id": "room-202",
+          "kind": "room",
+          "name": "C-207",
+          "level": 2
+        },
+        {
+          "id": "room-203",
+          "kind": "room",
+          "name": "C-208",
+          "level": 2
+        },
+        {
+          "id": "room-204",
+          "kind": "room",
+          "name": "C-209",
+          "level": 2
+        },
+        {
+          "id": "room-205",
+          "kind": "room",
+          "name": "C-210",
+          "level": 2
+        },
+        {
+          "id": "room-301",
+          "kind": "room",
+          "name": "C-211",
+          "level": 2
+        },
+        {
+          "id": "room-302",
+          "kind": "room",
+          "name": "C-212",
+          "level": 2
+        },
+        {
+          "id": "room-303",
+          "kind": "bathroom",
+          "name": "Comfort Room",
+          "level": 2,
+          "bathroomType": "male"
+        },
+        {
+          "id": "room-304",
+          "kind": "room",
+          "name": "C-307",
+          "level": 3
+        },
+        {
+          "id": "room-305",
+          "kind": "room",
+          "name": "C-308",
+          "level": 3
+        },
+        {
+          "id": "destination-1",
+          "kind": "bathroom",
+          "name": "Comfort Room",
+          "level": 1,
+          "bathroomType": "female"
+        },
+        {
+          "id": "destination-2",
+          "kind": "room",
+          "name": "C-309",
+          "level": 3
+        },
+        {
+          "id": "destination-3",
+          "kind": "room",
+          "name": "Social Hall 1",
+          "level": 3
+        },
+        {
+          "id": "destination-4",
+          "kind": "room",
+          "name": "Social Hall 2",
+          "level": 3
+        },
+        {
+          "id": "destination-5",
+          "kind": "room",
+          "name": "Social Hall 3",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "F",
+      "name": "Clinic",
+      "type": "modern",
+      "rotation": 180,
+      "x": 46,
+      "y": -202,
+      "width": 30,
+      "depth": 20,
+      "floorHeight": 15,
+      "towerSide": "right",
+      "towerWidth": 18,
+      "wingWidth": 14,
+      "archCount": null,
+      "floors": [
+        {
+          "level": 1,
+          "windows": 1
+        }
+      ],
+      "destinations": [
+        {
+          "id": "room-101",
+          "kind": "room",
+          "name": "F-101",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "G",
+      "name": "E",
+      "type": "gabled",
+      "rotation": 90,
+      "x": -98,
+      "y": -70,
+      "width": 76,
+      "depth": 34,
+      "floorHeight": 15,
+      "towerSide": "right",
+      "towerWidth": 18,
+      "wingWidth": 14,
+      "archCount": null,
+      "basementCount": 1,
+      "floors": [
+        {
+          "level": 1,
+          "windows": 3
+        },
+        {
+          "level": 2,
+          "windows": 3
+        }
+      ],
+      "destinations": [
+        {
+          "id": "f1-faculty-bathroom",
+          "kind": "bathroom",
+          "name": "Faculty Bathroom",
+          "level": 1,
+          "bathroomType": "both",
+          "bathroomAccess": "staff"
+        },
+        {
+          "id": "f1-male-bathroom",
+          "kind": "bathroom",
+          "name": "Male Bathroom",
+          "level": 1,
+          "bathroomType": "male"
+        },
+        {
+          "id": "f1-female-bathroom",
+          "kind": "bathroom",
+          "name": "Female Bathroom",
+          "level": 1,
+          "bathroomType": "female"
+        },
+        {
+          "id": "f1-e-101",
+          "kind": "room",
+          "name": "E-101",
+          "level": 1
+        },
+        {
+          "id": "f1-e-102",
+          "kind": "room",
+          "name": "E-102",
+          "level": 1
+        },
+        {
+          "id": "f1-e-103",
+          "kind": "room",
+          "name": "E-103",
+          "level": 1
+        },
+        {
+          "id": "f2-e-201",
+          "kind": "room",
+          "name": "E-201",
+          "level": 2
+        },
+        {
+          "id": "f2-e-202",
+          "kind": "room",
+          "name": "E-202",
+          "level": 2
+        },
+        {
+          "id": "f2-e-203",
+          "kind": "room",
+          "name": "E-203",
+          "level": 2
+        },
+        {
+          "id": "b1-mystery-pe-room",
+          "kind": "room",
+          "name": "Mystery PE Room",
+          "level": -1
+        }
+      ]
+    },
+    {
+      "id": "H",
+      "name": "D",
+      "type": "gabled",
+      "rotation": 90,
+      "x": 300,
+      "y": -144,
+      "width": 76,
+      "depth": 34,
+      "floorHeight": 15,
+      "towerSide": "right",
+      "towerWidth": 18,
+      "wingWidth": 14,
+      "archCount": null,
+      "floors": [
+        {
+          "level": 1,
+          "windows": 2
+        },
+        {
+          "level": 2,
+          "windows": 2
+        }
+      ],
+      "destinations": [
+        {
+          "id": "f1-d-101",
+          "kind": "room",
+          "name": "D-101",
+          "level": 1
+        },
+        {
+          "id": "f1-d-102",
+          "kind": "room",
+          "name": "D-102",
+          "level": 1
+        },
+        {
+          "id": "f2-d-201",
+          "kind": "room",
+          "name": "D-201",
+          "level": 2
+        },
+        {
+          "id": "f2-d-202",
+          "kind": "room",
+          "name": "D-202",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "I",
+      "name": "PhilChi 2",
+      "type": "gabled",
+      "rotation": 90,
+      "x": 368,
+      "y": -148,
+      "width": 76,
+      "depth": 34,
+      "floorHeight": 15,
+      "towerSide": "right",
+      "towerWidth": 18,
+      "wingWidth": 14,
+      "archCount": null,
+      "floors": [
+        {
+          "level": 1,
+          "windows": 2
+        }
+      ],
+      "destinations": [
+        {
+          "id": "f1-philchi-101",
+          "kind": "room",
+          "name": "PhilChi 101",
+          "level": 1
+        },
+        {
+          "id": "f1-philchi-102",
+          "kind": "room",
+          "name": "PhilChi 102",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "S",
+      "name": "Stage",
+      "type": "stage",
+      "rotation": 180,
+      "x": 242,
+      "y": -182,
+      "width": 21,
+      "depth": 80,
+      "floorHeight": 15,
+      "towerSide": "right",
+      "towerWidth": 18,
+      "wingWidth": 14,
+      "archCount": null,
+      "floors": [
+        {
+          "level": 1,
+          "windows": 0
+        }
+      ],
+      "destinations": []
+    },
+    {
+      "id": "guard-house-1",
+      "name": "Guard house",
+      "type": "guard-house",
+      "rotation": 270,
+      "x": -172,
+      "y": 38,
+      "width": 24,
+      "depth": 18,
+      "floorHeight": 12,
+      "towerSide": "right",
+      "towerWidth": 18,
+      "wingWidth": 14,
+      "archCount": null,
+      "doorPosition": "right",
+      "floors": [
+        {
+          "level": 1,
+          "windows": 0
+        }
+      ],
+      "destinations": [
+        {
+          "id": "f1-office-of-safety-security-drrm",
+          "kind": "room",
+          "name": "Office of Safety, Security, DRRM",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "J",
+      "name": "Material Recovery Facility",
+      "type": "gabled",
+      "rotation": 270,
+      "x": -188,
+      "y": 120,
+      "width": 70,
+      "depth": 30,
+      "floorHeight": 15,
+      "towerSide": "right",
+      "towerWidth": 18,
+      "wingWidth": 14,
+      "archCount": null,
+      "floors": [
+        {
+          "level": 1,
+          "windows": 5,
+          "exterior": "walled"
+        }
+      ],
+      "destinations": []
+    },
+    {
+      "id": "K",
+      "name": "PhilChi",
+      "type": "gabled",
+      "rotation": 90,
+      "x": -138,
+      "y": 122,
+      "width": 70,
+      "depth": 30,
+      "floorHeight": 15,
+      "towerSide": "right",
+      "towerWidth": 18,
+      "wingWidth": 14,
+      "archCount": null,
+      "floors": [
+        {
+          "level": 1,
+          "windows": 5,
+          "exterior": "walled"
+        }
+      ],
+      "destinations": []
+    }
+  ],
+  "structures": [
+    {
+      "id": "square-pavilion-1",
+      "name": "Square pavilion 1",
+      "type": "square-pavilion",
+      "x": 312,
+      "y": -204,
+      "destination": true,
+      "label": "Square pavilion 1",
+      "width": 30,
+      "depth": 30,
+      "roofOverhang": 3,
+      "wallThickness": 3,
+      "wallHeight": 3,
+      "openings": [
+        "south",
+        "north"
+      ],
+      "openingWidth": 12,
+      "roof": "pyramid",
+      "roofHeight": 10,
+      "postSize": 2.4,
+      "postHeight": 11
+    },
+    {
+      "id": "round-pavilion-1",
+      "name": "Round pavilion 1",
+      "type": "round-pavilion",
+      "x": -176,
+      "y": -294,
+      "destination": true,
+      "label": "Round pavilion 1",
+      "diameter": 40,
+      "roofOverhang": 3,
+      "wallThickness": 3,
+      "wallHeight": 3,
+      "openings": [
+        "south"
+      ],
+      "openingWidth": 12,
+      "roof": "cone",
+      "roofHeight": 10,
+      "postCount": 6,
+      "postSize": 2.4,
+      "postHeight": 11
+    },
+    {
+      "id": "platform-1",
+      "name": "Platform 1",
+      "type": "platform",
+      "x": 322,
+      "y": -292,
+      "destination": true,
+      "label": "Platform 1",
+      "width": 40,
+      "depth": 40,
+      "height": 6,
+      "stairs": {
+        "north": {
+          "enabled": false,
+          "depth": 10
+        },
+        "east": {
+          "enabled": false,
+          "depth": 10
+        },
+        "south": {
+          "enabled": true,
+          "depth": 10
+        },
+        "west": {
+          "enabled": true,
+          "depth": 10
+        }
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-1",
+      "name": "Butterfly Garden",
+      "x": -92,
+      "y": -208,
+      "width": 136,
+      "depth": 106
+    }
+  ],
+  "roads": [
+    {
+      "id": "road-1",
+      "x": -186,
+      "y": -16,
+      "width": 96,
+      "depth": 32
+    },
+    {
+      "id": "road-2",
+      "x": -124,
+      "y": -236,
+      "width": 34,
+      "depth": 252
+    },
+    {
+      "id": "road-3",
+      "x": -124,
+      "y": -242,
+      "width": 434,
+      "depth": 34
+    }
+  ],
+  "trees": [],
+  "gates": [
+    {
+      "id": "gate-1",
+      "x": -182,
+      "y": -22,
+      "axis": "v",
+      "scale": 1
+    }
+  ],
+  "props": [
+    {
+      "id": "bench-1",
+      "type": "bench",
+      "x": -76,
+      "y": -192,
+      "rotation": 0
+    },
+    {
+      "id": "bench-2",
+      "type": "bench",
+      "x": -38,
+      "y": -192,
+      "rotation": 0
+    },
+    {
+      "id": "roofed-table-1",
+      "type": "roofed-table",
+      "x": -10,
+      "y": -58,
+      "rotation": 270
+    },
+    {
+      "id": "roofed-table-2",
+      "type": "roofed-table",
+      "x": 52,
+      "y": -40,
+      "rotation": 0
+    },
+    {
+      "id": "roofed-table-3",
+      "type": "roofed-table",
+      "x": 98,
+      "y": -40,
+      "rotation": 0
+    },
+    {
+      "id": "roofed-table-4",
+      "type": "roofed-table",
+      "x": 76,
+      "y": -40,
+      "rotation": 0
+    },
+    {
+      "id": "roofed-table-6",
+      "type": "roofed-table",
+      "x": 122,
+      "y": -40,
+      "rotation": 0
+    },
+    {
+      "id": "food-closed-1",
+      "type": "food-open",
+      "x": 94,
+      "y": -168,
+      "rotation": 270
+    },
+    {
+      "id": "food-closed-3",
+      "type": "food-open",
+      "x": 94,
+      "y": -148,
+      "rotation": 270
+    },
+    {
+      "id": "food-closed-4",
+      "type": "food-open",
+      "x": 94,
+      "y": -128,
+      "rotation": 270
+    },
+    {
+      "id": "table-1",
+      "type": "table",
+      "x": -52,
+      "y": -156,
+      "rotation": 270
+    },
+    {
+      "id": "table-2",
+      "type": "table",
+      "x": -34,
+      "y": -156,
+      "rotation": 270
+    },
+    {
+      "id": "food-closed-2",
+      "type": "food-open",
+      "x": 94,
+      "y": -108,
+      "rotation": 270
+    },
+    {
+      "id": "food-closed-5",
+      "type": "food-open",
+      "x": 280,
+      "y": -84,
+      "rotation": 180
+    },
+    {
+      "id": "food-closed-6",
+      "type": "food-open",
+      "x": 302,
+      "y": -84,
+      "rotation": 180
+    },
+    {
+      "id": "roofed-table-5",
+      "type": "roofed-table",
+      "x": 26,
+      "y": -4,
+      "rotation": 0
+    },
+    {
+      "id": "roofed-table-7",
+      "type": "roofed-table",
+      "x": 66,
+      "y": -4,
+      "rotation": 0
+    },
+    {
+      "id": "bust-statue-1",
+      "type": "bust-statue",
+      "x": -62,
+      "y": -116,
+      "rotation": 90
+    },
+    {
+      "id": "bathroom-1",
+      "type": "bathroom",
+      "x": 382,
+      "y": -194,
+      "rotation": 90,
+      "bathroomType": "both"
+    },
+    {
+      "id": "bench-3",
+      "type": "bench",
+      "x": -52,
+      "y": -192,
+      "rotation": 0
+    },
+    {
+      "id": "bench-4",
+      "type": "bench",
+      "x": -14,
+      "y": -192,
+      "rotation": 0
+    },
+    {
+      "id": "roofed-table-8",
+      "type": "roofed-table",
+      "x": -28,
+      "y": -58,
+      "rotation": 270
+    },
+    {
+      "id": "roofed-table-9",
+      "type": "roofed-table",
+      "x": 6,
+      "y": -40,
+      "rotation": 0
+    },
+    {
+      "id": "roofed-table-10",
+      "type": "roofed-table",
+      "x": 28,
+      "y": -40,
+      "rotation": 0
+    },
+    {
+      "id": "roofed-table-13",
+      "type": "roofed-table",
+      "x": 46,
+      "y": -4,
+      "rotation": 0
+    },
+    {
+      "id": "roofed-table-14",
+      "type": "roofed-table",
+      "x": 86,
+      "y": -4,
+      "rotation": 0
+    },
+    {
+      "id": "table-3",
+      "type": "table",
+      "x": -70,
+      "y": -156,
+      "rotation": 270
+    },
+    {
+      "id": "bench-5",
+      "type": "bench",
+      "x": -75,
+      "y": -156,
+      "rotation": 270,
+      "length": 9
+    },
+    {
+      "id": "bench-7",
+      "type": "bench",
+      "x": -65,
+      "y": -156,
+      "rotation": 270,
+      "length": 9
+    },
+    {
+      "id": "bench-9",
+      "type": "bench",
+      "x": -57,
+      "y": -156,
+      "rotation": 270,
+      "length": 9
+    },
+    {
+      "id": "bench-11",
+      "type": "bench",
+      "x": -47,
+      "y": -156,
+      "rotation": 270,
+      "length": 9
+    },
+    {
+      "id": "bench-13",
+      "type": "bench",
+      "x": -39,
+      "y": -156,
+      "rotation": 270,
+      "length": 9
+    },
+    {
+      "id": "bench-15",
+      "type": "bench",
+      "x": -29,
+      "y": -156,
+      "rotation": 270,
+      "length": 9
+    },
+    {
+      "id": "table-4",
+      "type": "table",
+      "x": -16,
+      "y": -156,
+      "rotation": 270
+    },
+    {
+      "id": "bench-17",
+      "type": "bench",
+      "x": -21,
+      "y": -156,
+      "rotation": 270,
+      "length": 9
+    },
+    {
+      "id": "bench-19",
+      "type": "bench",
+      "x": -11,
+      "y": -156,
+      "rotation": 270,
+      "length": 9
+    },
+    {
+      "id": "water-tank-1",
+      "type": "water-tank",
+      "x": 436,
+      "y": -114,
+      "rotation": 0
+    }
+  ]
+}
