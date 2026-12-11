@@ -164,6 +164,7 @@ test('relative assets and map fetch work beneath a GitHub Pages project path', a
     const body = await readFile(new URL('../dist/' + filename, import.meta.url));
     const contentType = filename.endsWith('.js') ? 'text/javascript' : filename.endsWith('.css') ? 'text/css'
       : filename.endsWith('.woff2') ? 'font/woff2'
+      : filename.endsWith('.svg') ? 'image/svg+xml'
       : filename.endsWith('.json') ? 'application/json' : 'text/html';
     await route.fulfill({ status: 200, contentType, body });
   });

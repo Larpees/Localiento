@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" role="img" aria-labelledby="title">
+  <title id="title">Localiento campus map</title>
+  <rect x="8" y="8" width="176" height="176" rx="34" fill="#edeeee"/>
+  <path d="M34 76 75 62 117 78 158 64 V139 L117 153 75 137 34 151 Z" fill="#f8f8f8" stroke="#25272a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M75 62 V137 M117 78 V153" fill="none" stroke="#25272a" stroke-width="7" stroke-linecap="round"/>
+  <path d="M96 35 C79 35 67 47 67 63 C67 84 96 113 96 113 C96 113 125 84 125 63 C125 47 113 35 96 35 Z" fill="#8c1420" stroke="#edeeee" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="96" cy="63" r="10" fill="#f8f8f8"/>
+</svg>
