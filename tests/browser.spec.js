@@ -16,6 +16,7 @@ for (const viewport of [{ width: 1440, height: 960 }, { width: 390, height: 844 
     await page.locator('#overlays text').filter({ hasText: /^Clinic$/ }).click();
     await expect(page.locator('#place-name')).toHaveText('Clinic');
     await expect(page.locator('#zoom-level')).toHaveText('220%');
+    await page.getByRole('button', { name: 'Ground floor', exact: true }).click();
     await page.locator('#rooms button').filter({ hasText: 'F-101' }).click();
     await expect(page.locator('#place-name')).toHaveText('F-101');
     await expect(page.locator('#zoom-level')).toHaveText('220%');
@@ -30,6 +31,43 @@ for (const viewport of [{ width: 1440, height: 960 }, { width: 390, height: 844 
     await expect(page.locator('#zoom-level')).toHaveText('220%');
     await page.getByRole('button', { name: 'Reset view' }).click();
     await expect(page.locator('#zoom-level')).toHaveText('100%');
+  });
+
+  test(`building overview waits for an explicit floor choice at ${viewport.width}px`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await ready(page);
+    await page.locator('#overlays text').filter({ hasText: /^Clinic$/ }).click();
+    await expect(page.locator('#place-name')).toHaveText('Clinic');
+    await expect(page.locator('#floor-list button[aria-pressed=true]')).toHaveCount(0);
+    await expect(page.locator('.floor-highlight')).toHaveCount(0);
+    await expect(page.locator('.building-highlight')).toHaveAttribute('fill', '#8c1420');
+    await expect(page.locator('#rooms')).toBeEmpty();
+    await expect(page.locator('#selection-caption')).toHaveText('Selected building');
+    for (let turn = 0; turn < 4; turn++) {
+      await page.locator('#rotate').click();
+      await expect(page.locator('.building-highlight')).toHaveCount(1);
+      await expect(page.locator('.floor-highlight')).toHaveCount(0);
+    }
+    await page.getByRole('button', { name: 'Ground floor', exact: true }).click();
+    await expect(page.locator('#floor-list button[aria-pressed=true]')).toHaveText('Ground floor');
+    await expect(page.locator('.building-highlight')).toHaveCount(0);
+    await expect(page.locator('.floor-highlight')).toHaveCount(1);
+    await page.locator('#overlays text').filter({ hasText: /^Clinic$/ }).click();
+    await expect(page.locator('.floor-highlight')).toHaveCount(0);
+    await expect(page.locator('#floor-list button[aria-pressed=true]')).toHaveCount(0);
+    await expect(page.locator('.building-highlight')).toHaveCount(1);
+    await page.getByRole('searchbox').fill('D201');
+    await page.getByRole('searchbox').press('Enter');
+    await expect(page.locator('#place-name')).toHaveText('D-201');
+    await expect(page.locator('#floor-list button[aria-pressed=true]')).toHaveText('Floor 2');
+    await expect(page.locator('.floor-highlight')).toHaveCount(1);
+    await expect(page.locator('.building-highlight')).toHaveCount(0);
+    await page.locator('#back').click();
+    await page.getByRole('searchbox').fill('Building D');
+    await page.getByRole('searchbox').press('Enter');
+    await expect(page.locator('#place-name')).toHaveText('Building D');
+    await expect(page.locator('#floor-list button[aria-pressed=true]')).toHaveCount(0);
+    await expect(page.locator('.building-highlight')).toHaveCount(1);
   });
 }
 

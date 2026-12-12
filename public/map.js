@@ -130,7 +130,9 @@ export function createMap(svg, { onSelect, onViewChange }) {
       if (floor < 0) first.get(selected)?.before(floorLayer);
       else tail.get(selected)?.after(floorLayer);
     } else if (!indoorStall && frame.hulls[selected]) {
-      overlays.append(shape(frame.hulls[selected], { fill: 'none', stroke: '#8c1420',
+      const building = data.objects[selected].kind === 'building';
+      overlays.prepend(shape(frame.hulls[selected], { class: building ? 'building-highlight' : 'place-highlight',
+        fill: building ? '#8c1420' : 'none', 'fill-opacity': '.18', stroke: '#8c1420',
         'stroke-width': 2, 'stroke-linejoin': 'round', 'vector-effect': 'non-scaling-stroke' }));
     }
     if (indoorStall) {
