@@ -7,6 +7,32 @@ async function ready(page) {
   await expect(page.locator('#drawing').locator('polygon, path').first()).toBeVisible();
 }
 
+for (const viewport of [{ width: 1440, height: 960 }, { width: 390, height: 844 }]) {
+  test(`selecting a building and room preserves zoom at ${viewport.width}px`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await ready(page);
+    for (let step = 0; step < 3; step++) await page.getByRole('button', { name: 'Zoom in', exact: true }).click();
+    await expect(page.locator('#zoom-level')).toHaveText('220%');
+    await page.locator('#overlays text').filter({ hasText: /^Clinic$/ }).click();
+    await expect(page.locator('#place-name')).toHaveText('Clinic');
+    await expect(page.locator('#zoom-level')).toHaveText('220%');
+    await page.locator('#rooms button').filter({ hasText: 'F-101' }).click();
+    await expect(page.locator('#place-name')).toHaveText('F-101');
+    await expect(page.locator('#zoom-level')).toHaveText('220%');
+    await page.getByRole('searchbox').fill('D201');
+    await page.getByRole('searchbox').press('Enter');
+    await expect(page.locator('#place-name')).toHaveText('D-201');
+    await expect(page.locator('#zoom-level')).toHaveText('220%');
+    await page.getByRole('button', { name: 'Ground floor', exact: true }).click();
+    await expect(page.locator('#zoom-level')).toHaveText('220%');
+    const resized = { width: viewport.width, height: viewport.height - 100 };
+    await page.setViewportSize(resized);
+    await expect(page.locator('#zoom-level')).toHaveText('220%');
+    await page.getByRole('button', { name: 'Reset view' }).click();
+    await expect(page.locator('#zoom-level')).toHaveText('100%');
+  });
+}
+
 test('desktop directory, room selection, rotation, reset, and read-only controls', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));

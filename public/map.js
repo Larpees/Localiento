@@ -57,15 +57,20 @@ export function createMap(svg, { onSelect, onViewChange }) {
     onViewChange(frame.name);
   }
 
-  function fit() {
+  function fit(preserveView = false) {
     if (!frame || !svg.clientWidth || !svg.clientHeight) return;
+    const zoom = preserveView && home && lens ? home.w / lens.w : 1;
+    const center = preserveView && lens ? [lens.x + lens.w / 2, lens.y + lens.h / 2] : null;
     const [x, y, w, h] = frame.bounds;
     const verticalPadding = Math.min(140, svg.clientHeight * .28);
     const scale = Math.max(w / Math.max(1, svg.clientWidth - 52), h / Math.max(1, svg.clientHeight - verticalPadding));
     const width = scale * svg.clientWidth;
     const height = scale * svg.clientHeight;
     home = { x: x + (w - width) / 2, y: y + (h - height) / 2, w: width, h: height };
-    setLens({ ...home });
+    setLens(center ? {
+      x: center[0] - width / zoom / 2, y: center[1] - height / zoom / 2,
+      w: width / zoom, h: height / zoom
+    } : { ...home });
   }
 
   function setLens(next) {
@@ -210,7 +215,7 @@ export function createMap(svg, { onSelect, onViewChange }) {
       else zoom(event.key === '-' ? 1 / 1.3 : 1.3);
     }
   });
-  new ResizeObserver(() => { fit(); ensureVisible(); }).observe(svg);
+  new ResizeObserver(() => { fit(true); ensureVisible(); }).observe(svg);
 
   function reset() {
     if (!data) return;
