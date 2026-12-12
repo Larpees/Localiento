@@ -1,4 +1,4 @@
-import { validateMap, createDirectory, searchDirectory, floorLabel, roomLabel, placeLabel } from './map-data.js';
+import { validateMap, createDirectory, searchDirectory, floorLabel, roomLabel, placeLabel, placeDetail } from './map-data.js';
 import { createMap } from './map.js';
 
 const $ = (id) => document.getElementById(id);
@@ -75,14 +75,14 @@ function selectPlace(owner, level, room) {
   if (!data?.objects[owner]) return;
   const item = data.objects[owner];
   const building = data.buildings.find((entry) => entry.owner === owner);
-  level = level ?? building?.floors.find((value) => value === 1) ?? building?.floors[0] ?? null;
+  level = level ?? room?.level ?? null;
   selection = { owner, level, room: room ?? null };
   $('directory').hidden = true;
   $('place').hidden = false;
   setPanelOpen(true);
   $('place-type').textContent = room ? placeLabel(item) : item.kind === 'building' ? 'Campus building' : 'Campus place';
   $('place-name').textContent = room ? roomLabel(room) : placeLabel(item);
-  $('place-detail').textContent = level === null ? item.detail
+  $('place-detail').textContent = level === null ? placeDetail(data, owner)
     : floorLabel(level) + (room ? ' · ' + room.detail : ' · ' + building.floors.length + (building.floors.length === 1 ? ' floor' : ' floors'));
   $('floor-list').replaceChildren(...(building?.floors || []).map((value) => {
     const chip = button(floorLabel(value), () => selectPlace(owner, value), 'floor-button');
@@ -91,7 +91,7 @@ function selectPlace(owner, level, room) {
   }));
   const roomEntries = building?.rooms.filter((entry) => entry.level === level) || [];
   const roomNodes = [];
-  if (building) {
+  if (building && level !== null) {
     roomNodes.push(node('div', floorLabel(level) + ' directory', 'room-heading'));
     for (const entry of roomEntries) {
       const row = button(undefined, () => selectPlace(owner, entry.level, entry), 'room-row');
@@ -107,10 +107,11 @@ function selectPlace(owner, level, room) {
   $('rooms').replaceChildren(...roomNodes);
   $('location-note').textContent = room
     ? 'The highlighted floor contains this destination. Exact room positions are not mapped.'
-    : building ? 'Choose a room or another floor to explore this building.' : 'This place is highlighted on the campus map.';
+    : building ? level === null ? 'The whole building is highlighted. Choose a floor to see its rooms.'
+      : 'Choose a room or another floor to explore this building.' : 'This place is highlighted on the campus map.';
   if (building && !building.rooms.length) $('location-note').textContent = 'This building is highlighted on the campus map.';
   $('selection-key').hidden = false;
-  $('selection-caption').textContent = level === null ? 'Selected place' : floorLabel(level) + ' highlighted';
+  $('selection-caption').textContent = level === null ? building ? 'Selected building' : 'Selected place' : floorLabel(level) + ' highlighted';
   map.setSelection(owner, level, room);
   $('panel-content').scrollTop = 0;
   $('place-name').focus({ preventScroll: true });
