@@ -91,6 +91,11 @@ tests, building, and deployment. Check documentation links locally as well.
 Any other changed file runs the full checks below. Manual workflow runs also
 run the full checks and deploy when run on `main`.
 
+For a documentation-only pull request, expect `Check changed files` to pass and
+`Check and build` and `Deploy site` to be skipped. A skipped job is expected;
+there is no need to cancel it manually. Changes to the workflow itself run the
+full checks, even when accompanied by documentation edits.
+
 ```sh
 bun run test
 bun run test:browser
