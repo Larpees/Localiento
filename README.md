@@ -58,7 +58,7 @@ Builder export or reviewed source edit
   bun run build
   public/map.json and dist/
   local review
-  signed feature-branch commit
+  feature-branch commit
 ```
 
 Keep existing building and destination IDs when renaming places. Carry reviewed
@@ -79,7 +79,7 @@ a rebuild and page reload.
 
 ## Checks and contributions
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, signed commits, feature
+Read [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, feature
 branches, and browser checks. GitHub Actions runs these checks for pull requests
 and changes to `main`.
 
@@ -88,7 +88,7 @@ bun run check
 ```
 
 This runs data tests, rebuilds the site, and runs Chromium browser tests. See the
-contributing guide for the one-time browser installation and signing setup.
+contributing guide for the one-time browser installation and Git setup.
 
 ## Related project
 
@@ -107,7 +107,7 @@ For map corrections or privacy questions, email
 
 The reviewed source is published in
 [Larpees/Localiento](https://github.com/Larpees/Localiento). The repository requires
-pull requests and signed commits for `main`. The
+pull requests for `main`; commit signing is optional. The
 [Pages workflow](.github/workflows/pages.yml) checks pull requests and deploys
 only `dist/` after changes reach `main`. In Settings, Pages, set the publishing
 source to GitHub Actions. The site URL is

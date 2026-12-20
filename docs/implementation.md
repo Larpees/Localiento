@@ -60,7 +60,7 @@ cursor choreography do not belong in the live map.
 Check scene compilation and directory preservation, invalid map rejection,
 room search, floor selection across all four camera views, browser rendering,
 keyboard navigation, touch pan and pinch, narrow layouts, and loading failure.
-Verify commit signatures. Publish nothing during local review.
+Verify signatures when commit signing is used. Publish nothing during local review.
 
 ## Local verification results
 

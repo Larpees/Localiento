@@ -24,8 +24,8 @@ documents as historical; inspect the current code before restoring planned work.
 - Inspect the working tree first and preserve edits made by the user or others.
 - Use one feature or fix branch per task, based on updated `main`. Identify any
   dependency on an unmerged branch and keep the review scope clear.
-- Use signed Conventional Commits and verify new commits with `git verify-commit`.
-  Keep branch guards enabled and update `main` through pull requests.
+- Use Conventional Commits. Commit signing is optional; preserve the user's
+  signing preferences. Keep branch guards enabled and update `main` through PRs.
 - Write PR bodies using [the `/pr` template](.github/pull_request_template.md):
   Summary with a small diagram or diff sketch, before/after Evidence, and Merge
   Danger with Door and Blast Radius. Report only checks actually performed.
