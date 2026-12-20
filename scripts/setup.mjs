@@ -13,5 +13,4 @@ for (const name of ['pre-commit', 'pre-push']) {
   await chmod(target, 0o755);
 }
 git('config', 'core.hooksPath', destination);
-git('config', 'commit.gpgsign', 'true');
-console.log('Installed branch guards and enabled signed commits. Keep your own Git identity and signing key configured.');
+console.log('Installed branch guards. Your existing Git identity and commit-signing preferences are unchanged.');

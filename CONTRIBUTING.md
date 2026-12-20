@@ -20,9 +20,18 @@ Open http://127.0.0.1:4173/. The preview binds to your computer only. It serves
 `dist/`, which excludes the builder, original HTML, and editable scene.
 
 `bun run setup` installs local hooks in Git's metadata directory, so they remain
-active when switching branches. It enables signed commits. Configure your own
-Git identity and signing key before committing. Existing identity and key
-settings are preserved.
+active when switching branches. Configure your own Git name and email before
+committing. Commit signing is optional; setup preserves your signing preferences.
+A signing key is not needed to contribute.
+
+If an earlier setup enabled signing in this clone and you want to turn it off:
+
+```sh
+git config --local commit.gpgsign false
+```
+
+This affects this clone only. Contributors who already sign commits can keep
+doing so.
 
 ## Branches and commits
 
@@ -33,12 +42,12 @@ git switch -c feat/your-feature
 ```
 
 Run the checks, review the browser, then commit with a short Conventional Commits
-message. Verify the signature with `git verify-commit HEAD`.
+message. Signed and unsigned commits are accepted.
 
 The local hooks reject commits on `main` and pushes targeting `main`. They are
 local safeguards in addition to the hosted protection on `main`. The repository
-requires pull requests and signed commits, including for administrators. Force
-pushes and branch deletion are disabled for `main`. Push feature branches and
+requires pull requests, including for administrators. Commit signing is optional.
+Force pushes and branch deletion are disabled for `main`. Push feature branches and
 open pull requests; do not push directly to `main`.
 
 The initial feature stack is integrated into local `main`. Start independent
@@ -112,7 +121,7 @@ favicon sizes and narrow headers after an icon change.
 - Confirm that the public privacy and corrections contact is current and monitored.
 - Review campus names, floor assignments, and locations with the map maintainer.
 - Check the site on a physical phone as well as browser touch emulation.
-- Run `bun run check` and verify the signatures on the commits being integrated.
+- Run `bun run check` before integrating behavior changes.
 - Review stacked changes against their intended parents and integrate them in order.
-- Verify the repository's pull request and signature protections and select GitHub Actions as the Pages source.
+- Verify the repository's pull request protections and select GitHub Actions as the Pages source.
 - Review the deployment impact before merging to `main`; the Pages workflow publishes only `dist/` automatically.

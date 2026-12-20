@@ -13,7 +13,7 @@ to author the campus. Follow its
    previous generated file. Resolve reported errors in the source export.
 5. Run `bun run check`, then review the map locally with `bun run dev`. Confirm
    names, floors, bathrooms, destinations, and all four views.
-6. Commit the source and generated data together with a signed commit.
+6. Commit the source and generated data together on the feature branch. Signing is optional.
 
 The build compiles the scene automatically. Generated viewer data uses version 1;
 editable scenes use version 2. These version numbers are independent. Never edit
