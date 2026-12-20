@@ -84,6 +84,13 @@ export so it includes any reviewed label changes made here.
 
 ## Checks
 
+Documentation-only changes (the root guides and notices, `docs/`, and Markdown
+templates under `.github/`) receive a lightweight
+whitespace check in GitHub Actions. They skip dependency installation, browser
+tests, building, and deployment. Check documentation links locally as well.
+Any other changed file runs the full checks below. Manual workflow runs also
+run the full checks and deploy when run on `main`.
+
 ```sh
 bun run test
 bun run test:browser
@@ -124,4 +131,4 @@ favicon sizes and narrow headers after an icon change.
 - Run `bun run check` before integrating behavior changes.
 - Review stacked changes against their intended parents and integrate them in order.
 - Verify the repository's pull request protections and select GitHub Actions as the Pages source.
-- Review the deployment impact before merging to `main`; the Pages workflow publishes only `dist/` automatically.
+- Review the deployment impact before merging app changes to `main`; the Pages workflow publishes only `dist/` automatically.

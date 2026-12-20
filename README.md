@@ -80,8 +80,9 @@ a rebuild and page reload.
 ## Checks and contributions
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, feature
-branches, and browser checks. GitHub Actions runs these checks for pull requests
-and changes to `main`.
+branches, and browser checks. GitHub Actions runs these checks for app changes
+in pull requests and on `main`. Documentation-only changes receive a lightweight
+whitespace check and skip deployment.
 
 ```sh
 bun run check
@@ -109,7 +110,7 @@ The reviewed source is published in
 [Larpees/Localiento](https://github.com/Larpees/Localiento). The repository requires
 pull requests for `main`; commit signing is optional. The
 [Pages workflow](.github/workflows/pages.yml) checks pull requests and deploys
-only `dist/` after changes reach `main`. In Settings, Pages, set the publishing
+only `dist/` after app changes reach `main`. In Settings, Pages, set the publishing
 source to GitHub Actions. The site URL is
 [larpees.github.io/Localiento](https://larpees.github.io/Localiento/).
 
